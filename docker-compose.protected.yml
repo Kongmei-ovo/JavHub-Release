@@ -1,5 +1,4 @@
-# Compatibility override: the default Compose already installs protected
-# services through the gateway. No extra containers are defined here.
+# Compatibility override for older Compose commands.
 services:
   updater:
     environment:

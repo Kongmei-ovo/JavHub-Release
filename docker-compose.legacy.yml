@@ -6,10 +6,6 @@ x-db-password: &db-password "change-me-database-password"
 x-admin-token: &admin-token "change-me-admin-token"
 x-project-dir: &project-dir "/absolute/path/to/JavHub-Release"
 
-# 首次启动时保持为空。把日志中的 jvh- 实例 ID 发给发布者，
-# 收到激活码后粘贴到引号内，再执行：docker compose up -d
-x-license-key: &license-key ""
-
 # 可选：按需修改时区、JavHub Web 端口、媒体服务器端口和 AVDB Web 端口。
 x-timezone: &timezone "Asia/Shanghai"
 x-web-port: &web-port "3000"
@@ -36,8 +32,6 @@ x-javinfoapi-env: &javinfoapi-env
   SERVER_PORT: 18080
   SUPPLEMENT_ADMIN_TOKEN: *admin-token
   CORS_ALLOW_ORIGINS: http://javhub
-  JAVHUB_LICENSE_KEY: *license-key
-  JAVHUB_LICENSE_STATE_DIR: /config
 
 services:
   redis:
@@ -187,8 +181,6 @@ services:
       COOKIE115_MIN_REQUEST_INTERVAL: 1.25
       JAVHUB_SINGBOX_LISTEN_HOST: 0.0.0.0
       JAVHUB_PROXY_ADVERTISE_HOST: javhub
-      JAVHUB_LICENSE_KEY: *license-key
-      JAVHUB_LICENSE_STATE_DIR: /config
     volumes:
       - ./data:/app/data
       - ./config:/config
