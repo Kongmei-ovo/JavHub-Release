@@ -15,7 +15,6 @@ services:
       JAVHUB_COMPOSE_FILES: docker-compose.yml
       JAVHUB_MANAGED_DEPLOYMENT: "true"
       JAVHUB_PROJECT_DIR: *project-dir
-      JAVHUB_RELEASE_URL: https://www.javhub.quest/api/v1/release
       JAVHUB_UPSTREAM_URL: http://javhub:80
       JAVHUB_UPDATE_CHECK_INTERVAL: 60s
       JAVHUB_UPDATE_TIMEOUT: 30m
