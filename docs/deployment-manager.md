@@ -34,6 +34,34 @@ docker compose logs updater
 新部署的数据库初始化通过内部网络认证连接，不挂载 PostgreSQL Unix socket，
 适用于 Docker Desktop、Colima 等共享文件系统。首次初始化中断后会补建缺失数据库。
 
+## JavHub 登录与密码恢复
+
+安装向导在部署管理员配对后要求设置 JavHub 日常登录密码。两个密码分别用于
+`/_updater/manage` 和 JavHub 首页。已有部署升级后，用原部署密码登录管理页，
+按提示补设一次 JavHub 密码。原有资料库保持不变。
+
+点击左下角“锁定”可撤销当前浏览器会话，同源标签页一起锁定。关闭网络时只会先隐藏页面，
+恢复连接后请确认退出成功。其他浏览器、部署管理和 Emby 会话独立。
+服务端在 30 分钟无页面操作或登录满 12 小时后要求重新登录，后台请求和连续播放不会续期。
+首次升级到带空闲超时的版本时，旧会话需重新登录。公网访问请使用 HTTPS，只开放受保护的入口。
+
+登录后可在“设置 → 高级设置 → 登录与密码”更改密码或退出。忘记 JavHub 密码时，
+在运行 Docker 的部署机器上，从项目目录执行：
+
+```sh
+docker compose -f .javhub/compose.json exec javhub python -c 'from services.web_auth import cli; cli()' reset
+```
+
+命令会隐藏输入并要求确认新密码。成功后所有 JavHub 浏览器会话失效。
+部署管理密码和 Emby 凭据分别由其原有入口管理。重建容器或迁移时要保留
+`.javhub/web-auth` 目录。手工部署请用原 Compose 文件和项目名，首次设置时将
+`reset` 改为 `initialize`。手工部署需持久挂载配置目录，或为
+`JAVHUB_WEB_AUTH_DIR` 指定独立持久挂载。
+
+公网入口使用 HTTPS。新版部署入口会停转缺少 Web 鉴权的应用版本，因此升级和回滚
+应用时请保留新版部署入口。部署管理页仍可访问。
+
+
 ## 已有安装的一次迁移
 
 首次迁移保持原 Compose 项目名称、项目目录和对外端口，只更新入口。
