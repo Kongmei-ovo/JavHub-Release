@@ -46,3 +46,11 @@ docker compose up -d
 尚未安装的实例继续完成安装。
 
 已有安装的升级方法见 [升级与组件管理说明](docs/deployment-manager.md)。
+
+## 官方翻译包
+
+在 JavHub 的「管理 → 作业 → 翻译 → 创建作业」中点击「获取翻译」或「检查更新」。无需登录 GitHub 或配置令牌。旧版仍提示登录时，请先更新 JavHub 后端。
+
+[下载翻译包 ZIP](https://github.com/Kongmei-ovo/JavHub-Release/archive/refs/heads/translations.zip) · [浏览翻译文件](https://github.com/Kongmei-ovo/JavHub-Release/tree/translations)
+
+独立的 `translations` 分支只存放翻译数据、校验清单和版本号。翻译版本使用 `translations/titles-*` 标签，与安装包版本分开。译名含机器翻译及参考音译，仅供非商业使用。
