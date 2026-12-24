@@ -1,0 +1,34 @@
+{
+  "actresses": {
+    "count": 72684,
+    "file": "actresses.json.gz",
+    "key": "sha256(utf8(trim(name_kanji||name_romaji)))",
+    "sha256": "7586de3c10169be3073c85d41668854345d5a9a6aad53634775aca4fd715d551"
+  },
+  "categories": {
+    "count": 636,
+    "file": "categories.json.gz",
+    "key": "sha256(utf8(trim(name_ja||name_en)))",
+    "sha256": "aa61464678fbe1cd85bccc6e46503fa2c2d456c0c36a455a85cd65ee98e8e788"
+  },
+  "count": 1142837,
+  "file": "titles.jsonl.gz",
+  "key": "sha256(utf8(trim(title_ja)))",
+  "labels": {
+    "count": 12843,
+    "file": "labels.json.gz",
+    "key": "sha256(utf8(trim(name_ja||name_en)))",
+    "sha256": "ea6249bf3fb0f8e48670682d36ed6176cf081dc809f38fc73d32e7a48f84245c"
+  },
+  "language": "zh-CN",
+  "makers": {
+    "count": 6667,
+    "file": "makers.json.gz",
+    "key": "sha256(utf8(trim(name_ja||name_en)))",
+    "sha256": "9c9adabac52c31bff2c8125a5fb195cbcbabff9922035a33faf4c7951eb104fa"
+  },
+  "model": "Sakura-GalTransl-7B-v3.7 Q6_K",
+  "parts": 6,
+  "schema": 1,
+  "sha256": "59bb979c9c8b427ed226de723df65d1b8b26913bbff37d54a92e4252843efe78"
+}
